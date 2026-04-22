@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mon Django</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 50px;
+        background-color: #f0f0f0;
+      }
+      h1 {
+        color: #4caf50;
+      }
+      .box {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .article {
+        border-bottom: 1px solid #ddd;
+        padding: 15px 0;
+      }
+      .article h3 {
+        color: #2196f3;
+        margin: 0 0 10px 0;
+      }
+      .article p {
+        color: #555;
+      }
+      .date {
+        font-size: 12px;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Bonjour Django ! 🚀</h1>
+      <p>Voici mes articles :</p>
+
+      {% for article in articles %}
+      <div class="article">
+        <h3>
+          <a
+            href="/article/{{ article.id }}/"
+            style="text-decoration: none; color: #2196f3"
+          >
+            {{ article.titre }}
+          </a>
+        </h3>
+        <p>{{ article.contenu|truncatewords:20 }}</p>
+        <p class="date">
+          Publié le : {{ article.date_publication|date:"d/m/Y H:i" }}
+        </p>
+        <a
+          href="/article/{{ article.id }}/"
+          style="font-size: 14px; color: #4caf50"
+          >Lire la suite →</a
+        >
+      </div>
+      {% empty %}
+      <p>Aucun article pour le moment.</p>
+      {% endfor %}
+
+      <p><a href="/a-propos/">Aller à la page À propos</a></p>
+    </div>
+  </body>
+</html>
